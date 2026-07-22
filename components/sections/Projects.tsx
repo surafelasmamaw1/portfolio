@@ -31,10 +31,10 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-40 bg-primary/5">
+    <section id="projects" className="py-16 bg-foreground/5">
       <Container>
         <SectionHeading>Featured Projects</SectionHeading>
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

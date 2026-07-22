@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import "./globals.css";
 
 // Set up fonts with optimizations
@@ -24,33 +25,33 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://example.com"),
   title: {
-    default: "Your Name - Software Developer",
-    template: "%s | Your Name",
+    default: "Surafel Asmamaw - Software Developer",
+    template: "%s | Surafel Asmamaw",
   },
-  description: "Personal portfolio of Your Name, a passionate software developer crafting digital products.",
+  description: "Personal portfolio of Surafel Asmamaw, a passionate software developer crafting digital products.",
   keywords: ["portfolio", "software developer", "web developer", "react", "next.js"],
-  authors: [{ name: "Your Name" }],
-  creator: "Your Name",
+  authors: [{ name: "Surafel Asmamaw" }],
+  creator: "Surafel Asmamaw",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://example.com",
-    siteName: "Your Name - Portfolio",
-    title: "Your Name - Software Developer",
-    description: "Personal portfolio of Your Name, a passionate software developer.",
+    siteName: "Surafel Asmamaw - Portfolio",
+    title: "Surafel Asmamaw - Software Developer",
+    description: "Personal portfolio of Surafel Asmamaw, a passionate software developer.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Your Name - Portfolio",
+        alt: "Surafel Asmamaw - Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Name - Software Developer",
-    description: "Personal portfolio of Your Name, a passionate software developer.",
+    title: "Surafel Asmamaw - Software Developer",
+    description: "Personal portfolio of Surafel Asmamaw, a passionate software developer.",
     images: ["/og-image.png"],
     creator: "@yourhandle",
   },
@@ -79,9 +80,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body className="bg-background text-foreground font-sans antialiased">
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

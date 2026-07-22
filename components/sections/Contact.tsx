@@ -52,15 +52,15 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-40">
+    <section id="contact" className="py-16">
       <Container>
         <SectionHeading>Get In Touch</SectionHeading>
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Side - Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="lg:pr-8"
           >
@@ -73,8 +73,8 @@ export default function Contact() {
                 <Mail className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground mb-1">Email</h4>
-                  <a href="mailto:you@example.com" className="text-muted hover:text-foreground transition-colors">
-                    you@example.com
+                  <a href="mailto:sura0fel@gmail.com" className="text-muted hover:text-foreground transition-colors">
+                    sura0fel@gmail.com
                   </a>
                 </div>
               </div>
@@ -82,8 +82,8 @@ export default function Contact() {
                 <Phone className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground mb-1">Phone</h4>
-                  <a href="tel:+15551234567" className="text-muted hover:text-foreground transition-colors">
-                    +1 (555) 123-4567
+                  <a href="tel:+251932036633" className="text-muted hover:text-foreground transition-colors">
+                    +251 932 036 633
                   </a>
                 </div>
               </div>
@@ -91,7 +91,7 @@ export default function Contact() {
                 <MapPin className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="text-sm font-semibold text-foreground mb-1">Location</h4>
-                  <p className="text-muted">City, Country</p>
+                  <p className="text-muted">Addis Ababa, Ethiopia</p>
                 </div>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           >
             {status === "success" ? (
@@ -147,11 +147,11 @@ export default function Contact() {
                     id="name"
                     type="text"
                     {...register("name")}
-                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all ${
+                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.name 
                         ? "border-red-500 focus:border-red-500" 
                         : "border-border focus:border-accent"
-                    } bg-white focus:outline-none focus:ring-2 focus:ring-accent/20`}
+                    } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20`}
                   />
                   {errors.name && (
                     <p className="text-red-500 text-sm mt-2">{errors.name.message}</p>
@@ -163,11 +163,11 @@ export default function Contact() {
                     id="email"
                     type="email"
                     {...register("email")}
-                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all ${
+                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.email 
                         ? "border-red-500 focus:border-red-500" 
                         : "border-border focus:border-accent"
-                    } bg-white focus:outline-none focus:ring-2 focus:ring-accent/20`}
+                    } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20`}
                   />
                   {errors.email && (
                     <p className="text-red-500 text-sm mt-2">{errors.email.message}</p>
@@ -179,11 +179,11 @@ export default function Contact() {
                     id="message"
                     rows={5}
                     {...register("message")}
-                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all ${
+                    className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.message 
                         ? "border-red-500 focus:border-red-500" 
                         : "border-border focus:border-accent"
-                    } bg-white focus:outline-none focus:ring-2 focus:ring-accent/20 resize-none`}
+                    } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20 resize-none`}
                   />
                   {errors.message && (
                     <p className="text-red-500 text-sm mt-2">{errors.message.message}</p>

@@ -24,14 +24,18 @@ export default function ProjectCard({
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-      whileHover={{ y: -6 }}
+      whileHover={{ 
+        y: -12, 
+        scale: 1.03,
+        transition: { duration: 0.3, type: "spring", stiffness: 400, damping: 10 }
+      }}
       className="group"
     >
-      <div className="overflow-hidden rounded-card border border-border bg-white shadow-sm">
+      <div className="overflow-hidden rounded-card border border-border bg-background shadow-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30">
         {/* Image Placeholder */}
-        <div className="relative h-56 bg-border overflow-hidden">
+        <div className="relative h-56 bg-border dark:bg-[#252838] overflow-hidden">
           <motion.div
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.4, ease: "easeOut" }}

@@ -30,9 +30,9 @@ export default function Button({
     "inline-flex items-center justify-center font-semibold transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantClasses = {
-    primary: "bg-primary text-white hover:bg-primary/90 active:bg-primary/80",
-    secondary: "bg-accent text-white hover:bg-accent/90 active:bg-accent/80",
-    outline: "border-2 border-primary text-primary hover:bg-primary hover:text-white active:bg-primary/90",
+    primary: "bg-foreground text-background hover:bg-foreground/90 active:bg-foreground/80 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] dark:hover:bg-blue-500 dark:hover:text-white",
+    secondary: "bg-accent text-white hover:bg-accent/90 active:bg-accent/80 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]",
+    outline: "border-2 border-foreground text-foreground hover:bg-foreground hover:text-background active:bg-foreground/90 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] dark:hover:bg-blue-500 dark:hover:border-blue-500 dark:hover:text-white",
   };
 
   const sizeClasses = {
@@ -45,9 +45,9 @@ export default function Button({
 
   return (
     <motion.div
-      whileHover={{ scale: disabled ? 1 : 1.01 }}
-      whileTap={{ scale: disabled ? 1 : 0.99 }}
-      transition={{ duration: 0.15 }}
+      whileHover={{ scale: disabled ? 1 : 1.05 }}
+      whileTap={{ scale: disabled ? 1 : 0.95 }}
+      transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
     >
       <Component
         href={href}

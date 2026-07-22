@@ -3,49 +3,59 @@
 import { motion } from "framer-motion";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import Tag from "../ui/Tag";
+
+const skills = [
+  "React", "HTML", "CSS", "Tailwind CSS", "JavaScript", 
+  "Node.js", "Express.js", "PHP", "MySQL", "Flutter"
+];
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 pb-40">
+    <section id="home" className="min-h-screen flex items-center pt-24 pb-20">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-          {/* Left Content - 3 columns */}
+        <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:col-span-3"
           >
-            <h1 className="font-serif text-hero-mobile md:text-hero-tablet lg:text-hero-desktop font-semibold leading-tighter tracking-tighter mb-6 text-balance">
-              Your Name
-              <br />
-              <span className="text-accent">Software Developer</span>
+            <h1 className="font-serif text-hero-mobile md:text-hero-tablet lg:text-hero-desktop font-bold leading-tighter tracking-tighter mb-4 text-balance text-blue-500">
+              Surafel Asmamaw
             </h1>
-            <p className="text-body text-muted mb-10 max-w-xl leading-relaxed">
-              I build thoughtful, well-crafted digital products. Passionate about clean code,
-              user experience, and solving real problems with elegant solutions.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button href="#projects" size="lg">
-                View My Work
+            <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-2">
+  Hey I'm <span className="text-blue-500">Software Developer</span>
+</h2>
+<div className="flex items-center gap-2 mb-6">
+  <span className="text-xl font-semibold text-white-500">Design. Develop. Deliver.</span>
+</div>
+<p className="text-body text-muted mb-10 max-w-2xl leading-relaxed">
+  Hey, I'm Surafel  Software Developer
+  Design. Develop. Deploy.
+  I build modern web applications enhanced with AI — combining clean engineering with thoughtful design to create software people trust and enjoy.
+</p>
+
+            <div className="flex flex-col sm:flex-row gap-6 mb-10">
+              <Button href="#" size="lg">
+                Download
               </Button>
-              <Button variant="outline" size="lg" href="#">
-                Download Resume
+              <Button variant="outline" size="lg" href="#contact">
+                Contact →
               </Button>
             </div>
-          </motion.div>
-
-          {/* Right Content - 2 columns, Portrait Placeholder */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-            className="lg:col-span-2 relative"
-          >
-            {/* Offset Background Frame - more asymmetrical */}
-            <div className="absolute -top-8 -right-4 w-full h-full bg-accent/10 rounded-2xl" />
-            <div className="relative w-full aspect-[3/4] bg-border rounded-2xl flex items-center justify-center overflow-hidden">
-              <span className="text-9xl">👨‍💻</span>
+            <div className="flex flex-wrap gap-3">
+              {skills.map((skill, i) => (
+                <motion.div
+                  key={skill}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.05 }}
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="dark:hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+                >
+                  <Tag>{skill}</Tag>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
