@@ -35,13 +35,20 @@ export default function Contact() {
     setStatus("submitting");
 
     try {
-      const response = await fetch("/api/contact", {
+      const formData = new FormData();
+      formData.append("access_key", "89429d11-e490-457f-8f69-342467c35ae4");
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("subject", data.subject);
+      formData.append("message", data.message);
+
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: formData,
       });
 
-      if (response.ok) {
+      const result = await response.json();
+      if (result.success) {
         setStatus("success");
         reset();
       } else {
