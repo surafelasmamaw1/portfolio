@@ -7,28 +7,20 @@ import SectionHeading from "../ui/SectionHeading";
 
 const experience = [
   {
-    title: "Senior Software Developer",
-    company: "Tech Innovations Inc.",
+    title: "Application Software Developer",
+    company: "INSA (Information Network Security Administration)",
     location: "Addis Ababa, Ethiopia",
     period: "2022 – Present",
     description:
-      "Lead development of scalable web applications, mentor junior developers, and implement best practices for code quality and performance.",
+      "Develop secure software solutions, digital forensics tools, and cybersecurity applications. Collaborate with cross-functional teams on national security projects.",
   },
   {
-    title: "Software Developer",
-    company: "Digital Solutions Co.",
-    location: "Addis Ababa, Ethiopia",
-    period: "2020 – 2022",
+    title: "Mobile Application Developer (Part-time, Remote)",
+    company: "Remote Team, Aarhus, Denmark",
+    location: "Remote",
+    period: "2021 – Present",
     description:
-      "Developed full-stack applications using React and Node.js, collaborated with cross-functional teams, and optimised application performance.",
-  },
-  {
-    title: "Junior Developer",
-    company: "StartUp Hub",
-    location: "Addis Ababa, Ethiopia",
-    period: "2019 – 2020",
-    description:
-      "Built responsive user interfaces, contributed to backend APIs, and participated in code reviews and agile processes.",
+      "Build and maintain cross-platform mobile applications using React Native/Flutter. Work with international team to deliver user-centric features.",
   },
 ];
 

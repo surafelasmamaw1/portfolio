@@ -23,22 +23,22 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://github.com/surafelasmamaw1"),
   title: {
     default: "Surafel Asmamaw - Software Developer",
     template: "%s | Surafel Asmamaw",
   },
-  description: "Personal portfolio of Surafel Asmamaw, a passionate software developer crafting digital products.",
-  keywords: ["portfolio", "software developer", "web developer", "react", "next.js"],
+  description: "Surafel Asmamaw is a Software Developer specializing in web development, digital forensics, and cybersecurity tooling. Based in Addis Ababa, Ethiopia.",
+  keywords: ["portfolio", "software developer", "web developer", "react", "next.js", "digital forensics", "cybersecurity"],
   authors: [{ name: "Surafel Asmamaw" }],
   creator: "Surafel Asmamaw",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://example.com",
+    url: "https://github.com/surafelasmamaw1",
     siteName: "Surafel Asmamaw - Portfolio",
     title: "Surafel Asmamaw - Software Developer",
-    description: "Personal portfolio of Surafel Asmamaw, a passionate software developer.",
+    description: "Surafel Asmamaw is a Software Developer specializing in web development, digital forensics, and cybersecurity tooling.",
     images: [
       {
         url: "/og-image.png",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Surafel Asmamaw - Software Developer",
-    description: "Personal portfolio of Surafel Asmamaw, a passionate software developer.",
+    description: "Surafel Asmamaw is a Software Developer specializing in web development, digital forensics, and cybersecurity tooling.",
     images: ["/og-image.png"],
-    creator: "@yourhandle",
+    creator: "@surafel8902",
   },
   robots: {
     index: true,

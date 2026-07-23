@@ -7,10 +7,10 @@ export default function Footer() {
       <Container>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <a href="#home" className="font-serif text-2xl font-bold tracking-tight text-foreground">
-            SF
+            SA
           </a>
           <p className="text-muted text-sm text-center">
-            © {new Date().getFullYear()} Your Name. All rights reserved.
+            © {new Date().getFullYear()} Surafel Asmamaw. All rights reserved.
           </p>
           <a 
             href="#home" 

@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
 import BackToTop from "@/components/layout/BackToTop";
 import Hero from "@/components/sections/Hero";
@@ -14,7 +17,12 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="bg-background text-foreground">
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="bg-background text-foreground"
+      >
         <Hero />
         <About />
         <TimelineSection />
@@ -23,7 +31,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Contact />
-      </main>
+      </motion.main>
       <Footer />
       <BackToTop />
     </>

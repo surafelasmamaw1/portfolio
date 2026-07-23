@@ -197,9 +197,9 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           >
             {status === "success" ? (
-              <div className="p-8 bg-green-50 border border-green-200 rounded-card text-center">
-                <h3 className="text-xl font-semibold text-green-800 mb-2">Thank you!</h3>
-                <p className="text-green-700 leading-relaxed mb-6">
+              <div className="p-8 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-2xl text-center">
+                <h3 className="text-xl font-semibold text-green-800 dark:text-green-300 mb-2">Thank you!</h3>
+                <p className="text-green-700 dark:text-green-400 leading-relaxed mb-6">
                   Your message has been sent successfully. I'll get back to you soon!
                 </p>
                 <Button
@@ -213,7 +213,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {status === "error" && (
-                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+                  <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300">
                     Something went wrong. Please try again.
                   </div>
                 )}
@@ -225,12 +225,12 @@ export default function Contact() {
                     {...register("name")}
                     className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.name 
-                        ? "border-red-500 focus:border-red-500" 
+                        ? "border-red-500 dark:border-red-400 focus:border-red-500 dark:focus:border-red-400" 
                         : "border-border focus:border-accent"
                     } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20`}
                   />
                   {errors.name && (
-                    <p className="text-red-500 text-sm mt-2">{errors.name.message}</p>
+                    <p className="text-red-500 dark:text-red-400 text-sm mt-2">{errors.name.message}</p>
                   )}
                 </div>
                 <div>
@@ -241,12 +241,12 @@ export default function Contact() {
                     {...register("email")}
                     className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.email 
-                        ? "border-red-500 focus:border-red-500" 
+                        ? "border-red-500 dark:border-red-400 focus:border-red-500 dark:focus:border-red-400" 
                         : "border-border focus:border-accent"
                     } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20`}
                   />
                   {errors.email && (
-                    <p className="text-red-500 text-sm mt-2">{errors.email.message}</p>
+                    <p className="text-red-500 dark:text-red-400 text-sm mt-2">{errors.email.message}</p>
                   )}
                 </div>
                 <div>
@@ -257,12 +257,12 @@ export default function Contact() {
                     {...register("subject")}
                     className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.subject 
-                        ? "border-red-500 focus:border-red-500" 
+                        ? "border-red-500 dark:border-red-400 focus:border-red-500 dark:focus:border-red-400" 
                         : "border-border focus:border-accent"
                     } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20`}
                   />
                   {errors.subject && (
-                    <p className="text-red-500 text-sm mt-2">{errors.subject.message}</p>
+                    <p className="text-red-500 dark:text-red-400 text-sm mt-2">{errors.subject.message}</p>
                   )}
                 </div>
                 <div>
@@ -273,12 +273,12 @@ export default function Contact() {
                     {...register("message")}
                     className={`w-full px-4 py-3.5 rounded-lg border-2 transition-all text-foreground ${
                       errors.message 
-                        ? "border-red-500 focus:border-red-500" 
+                        ? "border-red-500 dark:border-red-400 focus:border-red-500 dark:focus:border-red-400" 
                         : "border-border focus:border-accent"
                     } bg-background focus:outline-none focus:ring-2 focus:ring-accent/20 resize-none`}
                   />
                   {errors.message && (
-                    <p className="text-red-500 text-sm mt-2">{errors.message.message}</p>
+                    <p className="text-red-500 dark:text-red-400 text-sm mt-2">{errors.message.message}</p>
                   )}
                 </div>
                 <Button

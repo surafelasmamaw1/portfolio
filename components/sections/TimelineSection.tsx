@@ -43,10 +43,10 @@ const content = {
   education: [
     {
       degree: "Bachelor of Computer Science",
-      school: "University of Technology",
+      school: "Assosa University",
       date: "2015 – 2019",
       description:
-        "Graduated with honors, focused on software engineering and web development.",
+        "Graduated with honors, focused on software engineering, cybersecurity, and web development.",
       pdfUrl: null,
       icon: GraduationCap,
     },
