@@ -12,7 +12,7 @@ const skills = [
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-24 pb-20">
+    <section id="home" className="pt-28 pb-12">
       <Container>
         <div className="max-w-4xl">
           <motion.div
@@ -43,19 +43,22 @@ export default function Hero() {
                 Contact →
               </Button>
             </div>
-            <div className="flex flex-wrap gap-3">
-              {skills.map((skill, i) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  className="dark:hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]"
-                >
-                  <Tag>{skill}</Tag>
-                </motion.div>
-              ))}
+            <div className="pt-2 border-t border-border/40">
+              <p className="text-sm text-muted mb-4 text-center tracking-widest uppercase font-medium">Tech Stack</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                {skills.map((skill, i) => (
+                  <motion.div
+                    key={skill}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: i * 0.06 }}
+                    whileHover={{ scale: 1.08, y: -3, transition: { type: "spring", stiffness: 500, damping: 20, duration: 0.15 } }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Tag size="lg">{skill}</Tag>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>

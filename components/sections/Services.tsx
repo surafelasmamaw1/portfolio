@@ -1,41 +1,72 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code, Palette, Server, Smartphone, Zap, Layout } from "lucide-react";
+import {
+  Globe,
+  Figma,
+  Database,
+  MonitorSmartphone,
+  Gauge,
+  Layers,
+} from "lucide-react";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 
 const services = [
   {
-    icon: Code,
+    icon: Globe,
     title: "Web Development",
-    description: "Building modern, responsive, and performant web applications using React, Next.js, and TypeScript."
+    description:
+      "Building modern, responsive, and performant web applications using React, Next.js, and TypeScript.",
+    gradient: "from-blue-500/20 to-cyan-500/10",
+    iconColor: "text-blue-400",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] dark:hover:border-blue-500/40",
   },
   {
-    icon: Palette,
+    icon: Figma,
     title: "UI/UX Design",
-    description: "Creating beautiful, intuitive user interfaces with focus on accessibility and user experience."
+    description:
+      "Creating beautiful, intuitive user interfaces with focus on accessibility and user experience.",
+    gradient: "from-purple-500/20 to-pink-500/10",
+    iconColor: "text-purple-400",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] dark:hover:border-purple-500/40",
   },
   {
-    icon: Server,
+    icon: Database,
     title: "Backend Development",
-    description: "Developing scalable APIs and server-side applications with Node.js, Prisma, and databases."
+    description:
+      "Developing scalable APIs and server-side applications with Node.js, Prisma, and databases.",
+    gradient: "from-green-500/20 to-emerald-500/10",
+    iconColor: "text-green-400",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(34,197,94,0.5)] dark:hover:border-green-500/40",
   },
   {
-    icon: Smartphone,
+    icon: MonitorSmartphone,
     title: "Responsive Design",
-    description: "Ensuring applications work flawlessly across all devices, from mobile to desktop."
+    description:
+      "Ensuring applications work flawlessly across all devices, from mobile to desktop.",
+    gradient: "from-orange-500/20 to-amber-500/10",
+    iconColor: "text-orange-400",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(249,115,22,0.5)] dark:hover:border-orange-500/40",
   },
   {
-    icon: Zap,
+    icon: Gauge,
     title: "Performance Optimization",
-    description: "Improving application speed and efficiency for better user experience and SEO."
+    description:
+      "Improving application speed and efficiency for better user experience and SEO scores.",
+    gradient: "from-red-500/20 to-rose-500/10",
+    iconColor: "text-red-400",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(239,68,68,0.5)] dark:hover:border-red-500/40",
   },
   {
-    icon: Layout,
+    icon: Layers,
     title: "Full Stack Solutions",
-    description: "End-to-end development services from database design to deployment and maintenance."
-  }
+    description:
+      "End-to-end development services from database design to deployment and maintenance.",
+    gradient: "from-accent/20 to-yellow-500/10",
+    iconColor: "text-accent",
+    borderGlow: "hover:shadow-[0_0_30px_rgba(166,110,63,0.5)] dark:hover:border-accent/40",
+  },
 ];
 
 export default function Services() {
@@ -58,15 +89,23 @@ export default function Services() {
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  whileHover={{ scale: 1.08, y: -12 }}
-                  className="p-8 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
+                  transition={{ duration: 0.5, delay: idx * 0.07 }}
+                  whileHover={{ scale: 1.04, y: -8 }}
+                  className={`p-8 rounded-2xl border border-border bg-background transition-all duration-300 ${service.borderGlow} dark:hover:bg-white/5`}
                 >
-                  <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-                    <Icon className="w-7 h-7 text-accent" />
+                  {/* Icon container with per-service gradient */}
+                  <div
+                    className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${service.gradient} border border-white/20 dark:border-white/10 ring-1 ring-inset ring-white/30 dark:ring-white/5 flex items-center justify-center mb-6 shadow-lg`}
+                  >
+                    <Icon className={`w-10 h-10 ${service.iconColor}`} strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-4">{service.title}</h3>
-                  <p className="text-muted leading-relaxed">{service.description}</p>
+
+                  <h3 className="text-xl font-semibold text-foreground mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted leading-relaxed text-sm">
+                    {service.description}
+                  </p>
                 </motion.div>
               );
             })}

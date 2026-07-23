@@ -23,10 +23,10 @@ const navItems = [
   { name: "Home",     href: "#home",     id: "home",     icon: Home },
   { name: "About",    href: "#about",    id: "about",    icon: User },
   { name: "Timeline", href: "#timeline", id: "timeline", icon: Award },
-  { name: "Resume",   href: "#resume",   id: "resume",   icon: FileText },
   { name: "Skills",   href: "#skills",   id: "skills",   icon: Code2 },
-  { name: "Projects", href: "#projects", id: "projects", icon: FolderOpen },
+  { name: "Resume",   href: "#resume",   id: "resume",   icon: FileText },
   { name: "Services", href: "#services", id: "services", icon: Briefcase },
+  { name: "Projects", href: "#projects", id: "projects", icon: FolderOpen },
   { name: "Contact",  href: "#contact",  id: "contact",  icon: Mail },
 ];
 

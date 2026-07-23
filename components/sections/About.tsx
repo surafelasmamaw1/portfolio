@@ -13,28 +13,14 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-4xl"
+          className="max-w-5xl mx-auto"
         >
-          <SectionHeading>About Me</SectionHeading>
-          <div className="mt-8 space-y-6">
-            <p className="text-body text-muted leading-relaxed text-balance">
-              I'm a software developer with a passion for building beautiful, functional
-              applications. With a background in computer science, I love turning complex
-              problems into simple, elegant solutions.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-muted">
-              <div>
-                <h4 className="text-sm font-semibold text-foreground mb-1">Education</h4>
-                <p>Computer Science, University of Example</p>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-foreground mb-1">Currently</h4>
-                <p>Working on personal projects</p>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-foreground mb-1">Location</h4>
-                <p>City, Country</p>
-              </div>
+          <SectionHeading className="text-left">About Me</SectionHeading>
+          <div className="mt-8">
+            <div className="space-y-4 text-left">
+              <p className="text-xl md:text-2xl text-foreground leading-relaxed">
+                I'm Surafel Asmamaw, a Software Engineer passionate about building modern, secure, and user-focused applications. My experience spans web development, cybersecurity, digital forensics, and artificial intelligence, allowing me to create solutions that are both functional and reliable. Currently, I work as <span className="text-blue-500 font-semibold">an Application Software Developer at INSA</span>, where I contribute to software development and digital forensic solutions while continuously exploring new technologies and improving my skills.
+              </p>
             </div>
           </div>
         </motion.div>

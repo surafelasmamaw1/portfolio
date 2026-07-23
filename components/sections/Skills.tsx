@@ -32,10 +32,10 @@ export default function Skills() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.1 }}
                 whileHover={{ scale: 1.05, y: -8 }}
-                className="p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
+                className="p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:brightness-105 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
               >
                 <h3 className="text-subheading font-semibold text-foreground mb-5">{category}</h3>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-3">
                   {items.map((item, i) => (
                     <motion.div
                       key={item}
@@ -44,7 +44,7 @@ export default function Skills() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: idx * 0.08 + i * 0.03 }}
                     >
-                      <Tag>{item}</Tag>
+                      <Tag size="lg">{item}</Tag>
                     </motion.div>
                   ))}
                 </div>

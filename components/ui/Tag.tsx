@@ -1,34 +1,47 @@
-import { motion } from "framer-motion";
 import { getTechIcon } from "@/lib/techIcons";
 
 interface TagProps {
   children: string;
   className?: string;
+  size?: "sm" | "md" | "lg";
 }
 
-export default function Tag({ children, className = "" }: TagProps) {
+export default function Tag({ children, className = "", size = "md" }: TagProps) {
   const icon = getTechIcon(children);
 
+  const sizeClasses = {
+    sm: "px-3.5 py-1.5 text-sm gap-2",
+    md: "px-4 py-2.5 text-sm gap-2.5",
+    lg: "px-5 py-3 text-base gap-3",
+  };
+
+  const iconPx = {
+    sm: 20,
+    md: 22,
+    lg: 26,
+  };
+
   return (
-    <motion.span
-      whileHover={{ scale: 1.1, y: -2 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
-      className={`inline-flex items-center gap-1.5 rounded-3xl border border-border bg-background px-4 py-2 text-body-small font-medium text-foreground transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/20 dark:hover:border-blue-500/40 ${className}`}
+    <span
+      className={`inline-flex items-center rounded-full border border-border dark:border-[#2D3A5E] bg-background dark:bg-[#1E2540] font-medium text-foreground dark:text-[#93C5FD] ${sizeClasses[size]} ${className}`}
     >
       {icon && (
-        <svg
-          role="img"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-3.5 w-3.5 flex-shrink-0"
-          style={{ fill: `#${icon.hex}` }}
-          aria-label={icon.label}
+        <span
+          className="flex-shrink-0 flex items-center justify-center rounded-md bg-white/60 dark:bg-white/10 p-0.5"
+          style={{ width: iconPx[size] + 8, height: iconPx[size] + 8 }}
         >
-          <path d={icon.path} />
-        </svg>
+          <svg
+            role="img"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ fill: `#${icon.hex}`, width: iconPx[size], height: iconPx[size] }}
+            aria-label={icon.label}
+          >
+            <path d={icon.path} />
+          </svg>
+        </span>
       )}
       {children}
-    </motion.span>
+    </span>
   );
 }

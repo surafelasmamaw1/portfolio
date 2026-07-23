@@ -1,63 +1,89 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Award, GraduationCap, Calendar, Building2, ExternalLink, BarChart3, Brain, Sparkles } from "lucide-react";
 import Container from "../ui/Container";
-import SectionHeading from "../ui/SectionHeading";
+
+const tabs = [
+  { id: "certifications", label: "Certifications", icon: Award },
+  { id: "education",      label: "Education",      icon: GraduationCap },
+];
+
+const content = {
+  certifications: [
+    {
+      title: "Data Analysis Nanodegree",
+      issuer: "Udacity",
+      date: "2023",
+      description:
+        "Completed comprehensive data analysis program, covering SQL, Python, and data visualisation.",
+      pdfUrl: "/certificates/udacity-data-analysis.pdf",
+      icon: BarChart3,
+    },
+    {
+      title: "AI Fundamentals Nanodegree",
+      issuer: "Udacity",
+      date: "2022",
+      description:
+        "Mastered artificial intelligence fundamentals, machine learning, and deep learning concepts.",
+      pdfUrl: "/certificates/udacity-ai-fundamentals.pdf",
+      icon: Brain,
+    },
+    {
+      title: "FUSE AI Foundations Program",
+      issuer: "FUSE",
+      date: "2021",
+      description:
+        "Completed AI foundations program focusing on machine learning, neural networks, and AI applications.",
+      pdfUrl: "/certificates/fuse-ai-foundations.pdf",
+      icon: Sparkles,
+    },
+  ],
+  education: [
+    {
+      degree: "Bachelor of Computer Science",
+      school: "University of Technology",
+      date: "2015 – 2019",
+      description:
+        "Graduated with honors, focused on software engineering and web development.",
+      pdfUrl: null,
+      icon: GraduationCap,
+    },
+  ],
+};
+
+type TabId = keyof typeof content;
+type Item = (typeof content)[TabId][number];
+
+function getTitle(item: Item): string {
+  return "title" in item ? item.title : item.degree;
+}
+function getSubtitle(item: Item): string {
+  return "issuer" in item ? item.issuer : "school" in item ? item.school : "";
+}
+function getPdfUrl(item: Item): string | null {
+  return "pdfUrl" in item ? (item.pdfUrl as string | null) : null;
+}
+
+const tabMeta: Record<TabId, { color: string; iconColor: string; glowColor: string }> = {
+  certifications: {
+    color:     "from-blue-500/20 to-cyan-400/10",
+    iconColor: "text-blue-500",
+    glowColor: "rgba(59,130,246,0.45)",
+  },
+  education: {
+    color:     "from-blue-500/20 to-cyan-400/10",
+    iconColor: "text-blue-500",
+    glowColor: "rgba(59,130,246,0.45)",
+  },
+};
 
 export default function TimelineSection() {
-  const [activeTab, setActiveTab] = useState("certifications");
+  const [activeTab, setActiveTab] = useState<TabId>("certifications");
 
-  const tabs = [
-    { id: "experience", label: "Experience" },
-    { id: "certifications", label: "Certifications" },
-    { id: "education", label: "Education" },
-  ];
-
-  const content = {
-    experience: [
-      {
-        title: "Senior Software Developer",
-        company: "Tech Company",
-        date: "2022 - Present",
-        description: "Developed and maintained web applications using React and Node.js.",
-      },
-      {
-        title: "Junior Developer",
-        company: "Startup Inc",
-        date: "2020 - 2022",
-        description: "Built responsive user interfaces and integrated APIs.",
-      },
-    ],
-    certifications: [
-      {
-        title: "Data Analysis Nanodegree",
-        issuer: "Udacity",
-        date: "2023",
-        description: "Completed comprehensive data analysis program, covering SQL, Python, and data visualization.",
-      },
-      {
-        title: "AI Fundamentals Nanodegree",
-        issuer: "Udacity",
-        date: "2022",
-        description: "Mastered artificial intelligence fundamentals, machine learning, and deep learning concepts.",
-      },
-      {
-        title: "FUSE AI Foundations Program",
-        issuer: "FUSE",
-        date: "2021",
-        description: "Completed AI foundations program focusing on machine learning, neural networks, and AI applications.",
-      },
-    ],
-    education: [
-      {
-        degree: "Bachelor of Computer Science",
-        school: "University Name",
-        date: "2016 - 2020",
-        description: "Graduated with honors, focused on software engineering and web development.",
-      },
-    ],
-  };
+  const meta = tabMeta[activeTab];
+  const TabIcon = tabs.find((t) => t.id === activeTab)!.icon;
 
   return (
     <section id="timeline" className="py-16">
@@ -68,55 +94,111 @@ export default function TimelineSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <div className="flex flex-col gap-6">
-            <div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-2">
-                Educational . Experience . Certifications
-              </h2>
-              <div className="w-1/3 h-1 bg-foreground rounded-full" />
-            </div>
+          {/* Heading */}
+          <div className="mb-8 text-center">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-3">
+              Education &amp; Certifications
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-accent to-transparent rounded-full mx-auto" />
+          </div>
 
-            <div className="flex flex-wrap gap-4 justify-center">
-              {tabs.map((tab) => (
+          {/* Tab buttons */}
+          <div className="flex flex-wrap gap-3 mb-8 justify-center">
+            {tabs.map((tab) => {
+              const TIcon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
                 <motion.button
                   key={tab.id}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-8 py-3 rounded-2xl border-2 font-semibold text-lg transition-all duration-300 ${
-                    activeTab === tab.id
-                      ? "bg-foreground text-background border-foreground shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:bg-blue-500 dark:text-white dark:border-blue-500"
-                      : "bg-background text-foreground border-border hover:border-foreground hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] dark:hover:bg-blue-500/20 dark:hover:border-blue-500 dark:hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]"
+                  whileHover={{ scale: 1.02, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.18, type: "spring", stiffness: 400, damping: 12 }}
+                  onClick={() => setActiveTab(tab.id as TabId)}
+                  className={`flex items-center gap-2 px-6 py-2.5 rounded-full border-2 font-semibold text-base transition-all duration-300 ${
+                    isActive
+                      ? "bg-blue-500 text-white border-blue-500 shadow-[0_0_24px_rgba(59,130,246,0.5)]"
+                      : "bg-background text-foreground border-border hover:border-blue-400 dark:hover:bg-blue-500/15 dark:hover:border-blue-400"
                   }`}
                 >
+                  <TIcon className="w-4 h-4" strokeWidth={1.8} />
                   {tab.label}
                 </motion.button>
-              ))}
-            </div>
+              );
+            })}
+          </div>
 
-            <div className="mt-8">
-              {content[activeTab as keyof typeof content].map((item, idx) => (
+          {/* Cards */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center"
+            >
+              {content[activeTab].map((item, idx) => {
+                const ItemIcon = (item as any).icon || TabIcon;
+                return (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -24 : 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  whileHover={{ scale: 1.02, y: -4 }}
-                  className="mb-6 p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 dark:hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  whileHover={{ scale: 1.04, y: -8 }}
+                  className="relative p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 overflow-hidden w-full"
                 >
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
-                    {item.title || item.degree}
+                  {/* Icon badge centred */}
+                  <div
+                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${meta.color} flex items-center justify-center mb-4 mx-auto`}
+                  >
+                    <ItemIcon className={`w-6 h-6 ${meta.iconColor}`} strokeWidth={1.6} />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-base font-semibold text-foreground mb-1 leading-snug text-center">
+                    {getTitle(item)}
                   </h3>
-                  <p className="text-sm text-accent mb-2">
-                    {item.company || item.issuer || item.school} • {item.date}
-                  </p>
-                  <p className="text-muted">{item.description}</p>
+
+                  {/* Issuer / School row */}
+                  <div className="flex items-center justify-center gap-1.5 text-sm text-blue-500 font-medium mb-2">
+                    <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
+                    {getSubtitle(item)}
+                  </div>
+
+                  {/* Date row */}
+                  <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-3">
+                    <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+                    {item.date}
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-muted text-sm leading-relaxed text-center">{item.description}</p>
+
+                  {/* View Certificate button */}
+                  {getPdfUrl(item) && (
+                    <div className="mt-4 flex justify-center">
+                      <a
+                        href={getPdfUrl(item)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border bg-gradient-to-br ${meta.color} border-current ${meta.iconColor} hover:opacity-80 transition-opacity`}
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        View Certificate
+                      </a>
+                    </div>
+                  )}
+
+                  {/* Subtle accent corner glow */}
+                  <div
+                    className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-10 blur-2xl pointer-events-none"
+                    style={{ background: meta.glowColor }}
+                  />
                 </motion.div>
-              ))}
-            </div>
-          </div>
+              )})}
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
       </Container>
     </section>
