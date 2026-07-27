@@ -48,7 +48,7 @@ export default function About() {
               <p className="text-xl md:text-2xl text-foreground leading-relaxed">
                 Currently, I work as{" "}
                 <span className="text-blue-500 font-semibold">
-                  an Application Software Developer at INSA
+                  Application Software Developer at INSA
                 </span>
                 , where I contribute to software development and digital forensic solutions while
                 continuously exploring new technologies and improving my skills.
