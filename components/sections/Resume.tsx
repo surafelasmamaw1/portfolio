@@ -7,20 +7,28 @@ import SectionHeading from "../ui/SectionHeading";
 
 const experience = [
   {
-    title: "Application Software Developer",
-    company: "INSA (Information Network Security Administration)",
-    location: "Addis Ababa, Ethiopia",
-    period: "2022 – Present",
-    description:
-      "Develop secure software solutions, digital forensics tools, and cybersecurity applications. Collaborate with cross-functional teams on national security projects.",
-  },
-  {
     title: "Mobile Application Developer (Part-time, Remote)",
     company: "Remote Team, Aarhus, Denmark",
     location: "Remote",
-    period: "2021 – Present",
+    period: "Sep 2025 – Present",
     description:
-      "Build and maintain cross-platform mobile applications using React Native/Flutter. Work with international team to deliver user-centric features.",
+      "Leading the development of a Flutter-based mobile application for AI-powered mood tracking and mental health support. Integrated AI-driven insights and personalized recommendations to improve user engagement. Collaborated with international AI and backend teams to build scalable, secure, and user-centered features.",
+  },
+  {
+    title: "Application Software Developer",
+    company: "INSA (Information Network Security Administration)",
+    location: "Addis Ababa, Ethiopia",
+    period: "Feb 2025 – Present",
+    description:
+      "Designed, developed, and maintained secure web applications and internal systems supporting digital forensic operations. Developed and enhanced cybersecurity and digital forensic tools to support cybercrime investigations. Collaborated with cross-functional teams throughout the software development lifecycle including system design, testing, deployment, and maintenance.",
+  },
+  {
+    title: "Network and System Administrator",
+    company: "B/G/R/S Science and Technology Bureau",
+    location: "Assosa, Ethiopia",
+    period: "Feb 2023 – Jun 2024",
+    description:
+      "Installed and maintained network infrastructure and computer systems to ensure secure and reliable institutional operations. Configured and managed routers, network services, and security settings. Supported cybersecurity initiatives including system hardening and secure configuration practices. Provided technical troubleshooting and incident resolution.",
   },
 ];
 
