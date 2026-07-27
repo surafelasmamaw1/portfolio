@@ -13,6 +13,9 @@ interface ButtonProps {
   className?: string;
   type?: "button" | "submit" | "reset";
   ariaLabel?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
 }
 
 export default function Button({
@@ -25,6 +28,9 @@ export default function Button({
   className = "",
   type = "button",
   ariaLabel,
+  target,
+  rel,
+  download,
 }: ButtonProps) {
   const baseClasses =
     "inline-flex items-center justify-center font-semibold transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
@@ -55,6 +61,9 @@ export default function Button({
         disabled={disabled}
         type={type}
         aria-label={ariaLabel}
+        target={target}
+        rel={rel}
+        download={download}
         className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} rounded-full ${className}`}
       >
         {children}

@@ -36,8 +36,8 @@ export default function Hero() {
 </p>
 
             <div className="flex flex-col sm:flex-row gap-6 mb-10">
-              <Button href="#" size="lg">
-                Download
+              <Button href="/cv-surafel-asmamaw.pdf" size="lg" download>
+                Download CV
               </Button>
               <Button variant="outline" size="lg" href="#contact">
                 Contact →
