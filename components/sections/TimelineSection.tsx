@@ -47,7 +47,7 @@ const content = {
       date: "2015 – 2019",
       description:
         "Strong foundation in software engineering, algorithms, databases, software architecture, web technologies, and mobile application development. Built practical experience in system design, full-stack development, database management, and collaborative software engineering..",
-      pdfUrl: null,
+      pdfUrl: "/certificates/original-degree.pdf",
       icon: GraduationCap,
     },
   ],
@@ -136,7 +136,13 @@ export default function TimelineSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center"
+              className={`grid grid-cols-1 gap-5 justify-items-center ${
+                content[activeTab].length === 1
+                  ? "max-w-sm mx-auto"
+                  : content[activeTab].length === 2
+                  ? "md:grid-cols-2 max-w-2xl mx-auto"
+                  : "md:grid-cols-2 lg:grid-cols-3"
+              }`}
             >
               {content[activeTab].map((item, idx) => {
                 const ItemIcon = (item as any).icon || TabIcon;
