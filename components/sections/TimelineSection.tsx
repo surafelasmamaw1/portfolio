@@ -46,7 +46,7 @@ const content = {
       school: "Assosa University",
       date: "2015 – 2019",
       description:
-        "Graduated with honors, focused on software engineering, cybersecurity, and web development.",
+        "Strong foundation in software engineering, algorithms, databases, software architecture, web technologies, and mobile application development. Built practical experience in system design, full-stack development, database management, and collaborative software engineering..",
       pdfUrl: null,
       icon: GraduationCap,
     },
