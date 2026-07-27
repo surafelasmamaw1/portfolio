@@ -2,20 +2,34 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, GraduationCap, Calendar, Building2, ExternalLink, BarChart3, Brain, Sparkles, X } from "lucide-react";
+import {
+  Award, GraduationCap, Calendar, Building2, ExternalLink,
+  BarChart3, Brain, Sparkles, X, Heart, Globe2, MapPin,
+} from "lucide-react";
 import Container from "../ui/Container";
 
 const tabs = [
   { id: "certifications", label: "Certifications", icon: Award },
   { id: "education",      label: "Education",      icon: GraduationCap },
+  { id: "voluntary",      label: "Voluntary Work",  icon: Heart },
+  { id: "languages",      label: "Languages",       icon: Globe2 },
 ];
 
 const content = {
   certifications: [
     {
+      title: "Foundations of Artificial Intelligence",
+      issuer: "Florida University Southeast (FUSE)",
+      date: "Jun 2026",
+      description:
+        "6-week online training program covering the fundamentals of artificial intelligence, neural networks, and AI applications.",
+      pdfUrl: "/certificates/fuse-ai-foundations.pdf",
+      icon: Sparkles,
+    },
+    {
       title: "Data Analysis Nanodegree",
       issuer: "Udacity",
-      date: "2023",
+      date: "Jul 2025",
       description:
         "Completed comprehensive data analysis program, covering SQL, Python, and data visualisation.",
       pdfUrl: "/certificates/udacity-data-analysis.pdf",
@@ -24,31 +38,54 @@ const content = {
     {
       title: "AI Fundamentals Nanodegree",
       issuer: "Udacity",
-      date: "2022",
+      date: "Apr 2025",
       description:
         "Mastered artificial intelligence fundamentals, machine learning, and deep learning concepts.",
       pdfUrl: "/certificates/udacity-ai-fundamentals.pdf",
       icon: Brain,
     },
-    {
-      title: "FUSE AI Foundations Program",
-      issuer: "FUSE",
-      date: "2021",
-      description:
-        "Completed AI foundations program focusing on machine learning, neural networks, and AI applications.",
-      pdfUrl: "/certificates/fuse-ai-foundations.pdf",
-      icon: Sparkles,
-    },
   ],
   education: [
     {
-      degree: "Bachelor of Computer Science",
+      degree: "Bachelor of Science in Computer Science",
       school: "Assosa University",
-      date: "2015 – 2019",
+      date: "Jul 2021 – Jul 2024",
       description:
-        "Strong foundation in software engineering, algorithms, databases, software architecture, web technologies, and mobile application development. Built practical experience in system design, full-stack development, database management, and collaborative software engineering..",
+        "Strong foundation in software engineering, algorithms, databases, software architecture, web technologies, and mobile application development. Built practical experience in system design, full-stack development, database management, and collaborative software engineering.",
       pdfUrl: "/certificates/original-degree.pdf",
       icon: GraduationCap,
+    },
+  ],
+  voluntary: [
+    {
+      title: "Assosa University Peace Forum",
+      issuer: "Assosa University",
+      date: "Dec 2021 – Jul 2024",
+      location: "Assosa, Ethiopia",
+      description:
+        "Served in a leadership role coordinating youth-focused peace initiatives. Organised and facilitated meetings that promoted dialogue and conflict resolution. Provided tutorials and mentorship to peers while contributing to stronger community engagement and social cohesion.",
+      pdfUrl: null,
+      icon: Heart,
+    },
+  ],
+  languages: [
+    {
+      title: "English",
+      issuer: "Proficiency Level",
+      date: "Listening C1 · Reading C2 · Speaking C1 · Writing C1",
+      description:
+        "Advanced professional proficiency in English — used daily for technical documentation, international collaboration, and written communication.",
+      pdfUrl: null,
+      icon: Globe2,
+    },
+    {
+      title: "Amharic",
+      issuer: "Native Language",
+      date: "Native / Bilingual",
+      description:
+        "Native speaker of Amharic, the official language of Ethiopia.",
+      pdfUrl: null,
+      icon: Globe2,
     },
   ],
 };
@@ -57,13 +94,13 @@ type TabId = keyof typeof content;
 type Item = (typeof content)[TabId][number];
 
 function getTitle(item: Item): string {
-  return "title" in item ? item.title : item.degree;
+  return "title" in item ? item.title : (item as any).degree;
 }
 function getSubtitle(item: Item): string {
-  return "issuer" in item ? item.issuer : "school" in item ? item.school : "";
+  return "issuer" in item ? (item as any).issuer : "school" in item ? (item as any).school : "";
 }
 function getPdfUrl(item: Item): string | null {
-  return "pdfUrl" in item ? (item.pdfUrl as string | null) : null;
+  return "pdfUrl" in item ? ((item as any).pdfUrl as string | null) : null;
 }
 
 const tabMeta: Record<TabId, { color: string; iconColor: string; glowColor: string }> = {
@@ -76,6 +113,16 @@ const tabMeta: Record<TabId, { color: string; iconColor: string; glowColor: stri
     color:     "from-blue-500/20 to-cyan-400/10",
     iconColor: "text-blue-500",
     glowColor: "rgba(59,130,246,0.45)",
+  },
+  voluntary: {
+    color:     "from-rose-500/20 to-pink-400/10",
+    iconColor: "text-rose-500",
+    glowColor: "rgba(244,63,94,0.45)",
+  },
+  languages: {
+    color:     "from-emerald-500/20 to-teal-400/10",
+    iconColor: "text-emerald-500",
+    glowColor: "rgba(16,185,129,0.45)",
   },
 };
 
@@ -98,7 +145,7 @@ export default function TimelineSection() {
           {/* Heading */}
           <div className="mb-8 text-center">
             <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-3">
-              Education &amp; Certifications
+              Education &amp; More
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-accent to-transparent rounded-full mx-auto" />
           </div>
@@ -147,63 +194,72 @@ export default function TimelineSection() {
               {content[activeTab].map((item, idx) => {
                 const ItemIcon = (item as any).icon || TabIcon;
                 return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
-                  whileHover={{ scale: 1.04, y: -8 }}
-                  className="relative p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 overflow-hidden w-full"
-                >
-                  {/* Icon badge centred */}
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${meta.color} flex items-center justify-center mb-4 mx-auto`}
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: idx * 0.08 }}
+                    whileHover={{ scale: 1.04, y: -8 }}
+                    className="relative p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 overflow-hidden w-full"
                   >
-                    <ItemIcon className={`w-6 h-6 ${meta.iconColor}`} strokeWidth={1.6} />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-base font-semibold text-foreground mb-1 leading-snug text-center">
-                    {getTitle(item)}
-                  </h3>
-
-                  {/* Issuer / School row */}
-                  <div className="flex items-center justify-center gap-1.5 text-sm text-blue-500 font-medium mb-2">
-                    <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
-                    {getSubtitle(item)}
-                  </div>
-
-                  {/* Date row */}
-                  <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-3">
-                    <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
-                    {item.date}
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-muted text-sm leading-relaxed text-center">{item.description}</p>
-
-                  {/* View Certificate button */}
-                  {getPdfUrl(item) && (
-                    <div className="mt-4 flex justify-center">
-                      <button
-                        onClick={() =>
-                          setPdfModal({ url: getPdfUrl(item)!, title: getTitle(item) })
-                        }
-                        className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border bg-gradient-to-br ${meta.color} border-current ${meta.iconColor} hover:opacity-80 transition-opacity`}
-                      >
-                        <ExternalLink className="w-3 h-3" />
-                        View Certificate
-                      </button>
+                    {/* Icon badge */}
+                    <div
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${meta.color} flex items-center justify-center mb-4 mx-auto`}
+                    >
+                      <ItemIcon className={`w-6 h-6 ${meta.iconColor}`} strokeWidth={1.6} />
                     </div>
-                  )}
 
-                  {/* Subtle accent corner glow */}
-                  <div
-                    className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-10 blur-2xl pointer-events-none"
-                    style={{ background: meta.glowColor }}
-                  />
-                </motion.div>
-              )})}
+                    {/* Title */}
+                    <h3 className="text-base font-semibold text-foreground mb-1 leading-snug text-center">
+                      {getTitle(item)}
+                    </h3>
+
+                    {/* Issuer / School */}
+                    <div className="flex items-center justify-center gap-1.5 text-sm text-blue-500 font-medium mb-2">
+                      <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
+                      {getSubtitle(item)}
+                    </div>
+
+                    {/* Date */}
+                    <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-3">
+                      <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+                      {item.date}
+                    </div>
+
+                    {/* Location (voluntary only) */}
+                    {"location" in item && (item as any).location && (
+                      <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-3">
+                        <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                        {(item as any).location}
+                      </div>
+                    )}
+
+                    {/* Description */}
+                    <p className="text-muted text-sm leading-relaxed text-center">{item.description}</p>
+
+                    {/* View Certificate button */}
+                    {getPdfUrl(item) && (
+                      <div className="mt-4 flex justify-center">
+                        <button
+                          onClick={() =>
+                            setPdfModal({ url: getPdfUrl(item)!, title: getTitle(item) })
+                          }
+                          className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border bg-gradient-to-br ${meta.color} border-current ${meta.iconColor} hover:opacity-80 transition-opacity`}
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          View Certificate
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Corner glow */}
+                    <div
+                      className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-10 blur-2xl pointer-events-none"
+                      style={{ background: meta.glowColor }}
+                    />
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </AnimatePresence>
         </motion.div>
@@ -228,7 +284,6 @@ export default function TimelineSection() {
               className="relative w-full max-w-3xl bg-background rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Close button — floating top-right */}
               <button
                 onClick={() => setPdfModal(null)}
                 aria-label="Close"
@@ -236,8 +291,6 @@ export default function TimelineSection() {
               >
                 <X className="w-4 h-4 text-white" />
               </button>
-
-              {/* PDF viewer — sized to A4 landscape, no browser chrome */}
               <iframe
                 src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0`}
                 className="w-full"
