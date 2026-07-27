@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, GraduationCap, Calendar, Building2, ExternalLink, BarChart3, Brain, Sparkles } from "lucide-react";
+import { Award, GraduationCap, Calendar, Building2, ExternalLink, BarChart3, Brain, Sparkles, X } from "lucide-react";
 import Container from "../ui/Container";
 
 const tabs = [
@@ -81,6 +81,7 @@ const tabMeta: Record<TabId, { color: string; iconColor: string; glowColor: stri
 
 export default function TimelineSection() {
   const [activeTab, setActiveTab] = useState<TabId>("certifications");
+  const [pdfModal, setPdfModal] = useState<{ url: string; title: string } | null>(null);
 
   const meta = tabMeta[activeTab];
   const TabIcon = tabs.find((t) => t.id === activeTab)!.icon;
@@ -178,15 +179,15 @@ export default function TimelineSection() {
                   {/* View Certificate button */}
                   {getPdfUrl(item) && (
                     <div className="mt-4 flex justify-center">
-                      <a
-                        href={getPdfUrl(item)!}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        onClick={() =>
+                          setPdfModal({ url: getPdfUrl(item)!, title: getTitle(item) })
+                        }
                         className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border bg-gradient-to-br ${meta.color} border-current ${meta.iconColor} hover:opacity-80 transition-opacity`}
                       >
                         <ExternalLink className="w-3 h-3" />
                         View Certificate
-                      </a>
+                      </button>
                     </div>
                   )}
 
@@ -201,6 +202,46 @@ export default function TimelineSection() {
           </AnimatePresence>
         </motion.div>
       </Container>
+
+      {/* PDF Modal */}
+      <AnimatePresence>
+        {pdfModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            onClick={() => setPdfModal(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative w-full max-w-3xl bg-background rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button — floating top-right */}
+              <button
+                onClick={() => setPdfModal(null)}
+                aria-label="Close"
+                className="absolute top-3 right-3 z-10 p-1.5 rounded-full bg-black/50 hover:bg-black/70 transition-colors"
+              >
+                <X className="w-4 h-4 text-white" />
+              </button>
+
+              {/* PDF viewer — sized to A4 landscape, no browser chrome */}
+              <iframe
+                src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0`}
+                className="w-full"
+                style={{ height: "calc(100vw * 0.5)", maxHeight: "75vh", minHeight: "400px" }}
+                title={pdfModal.title}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
