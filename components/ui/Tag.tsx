@@ -27,7 +27,7 @@ export default function Tag({ children, className = "", size = "md" }: TagProps)
     >
       {icon && (
         <span
-          className="flex-shrink-0 flex items-center justify-center rounded-md bg-white/60 dark:bg-white/10 p-0.5"
+          className="flex-shrink-0 flex items-center justify-center rounded-md bg-white dark:bg-white p-0.5"
           style={{ width: iconPx[size] + 8, height: iconPx[size] + 8 }}
         >
           <svg

@@ -47,20 +47,20 @@ const iconMap: Record<string, { path: string; color: string }> = {
   Dart: { path: siDart.path, color: "#0175C2" },
   "C++": { path: siCplusplus.path, color: "#00599C" },
   React: { path: siReact.path, color: "#61DAFB" },
-  "Next.js": { path: siNextdotjs.path, color: "#000000" },
+  "Next.js": { path: siNextdotjs.path, color: "#FFFFFF" },
   "Node.js": { path: siNodedotjs.path, color: "#339933" },
   "Vue.js": { path: siVuedotjs.path, color: "#4FC08D" },
   Flutter: { path: siFlutter.path, color: "#02569B" },
-  "Express.js": { path: siExpress.path, color: "#000000" },
+  "Express.js": { path: siExpress.path, color: "#B0B7C3" },
   Docker: { path: siDocker.path, color: "#2496ED" },
   Linux: { path: siLinux.path, color: "#FCC624" },
   Git: { path: siGit.path, color: "#F05032" },
-  GitHub: { path: siGithub.path, color: "#181717" },
+  GitHub: { path: siGithub.path, color: "#E6EDF3" },
   TensorFlow: { path: siTensorflow.path, color: "#FF6F00" },
   "Scikit-learn": { path: siScikitlearn.path, color: "#F7931E" },
   PostgreSQL: { path: siPostgresql.path, color: "#4169E1" },
   MySQL: { path: siMysql.path, color: "#4479A1" },
-  Prisma: { path: siPrisma.path, color: "#2D3748" },
+  Prisma: { path: siPrisma.path, color: "#4C78F9" },
   "Tailwind CSS": { path: siTailwindcss.path, color: "#06B6D4" },
   Figma: { path: siFigma.path, color: "#F24E1E" },
 };
@@ -227,7 +227,7 @@ export default function Skills() {
                         duration: 0.3,
                         delay: idx * 0.08 + i * 0.03,
                       }}
-                      className="flex items-center gap-2 px-3 py-2 rounded-full border border-border bg-background text-sm font-medium text-foreground hover:border-blue-400 hover:shadow-[0_0_12px_rgba(59,130,246,0.3)] transition-all duration-200"
+                      className="flex items-center gap-2 px-3 py-2 rounded-full border border-border bg-background text-sm font-medium text-foreground transition-all duration-200"
                     >
                       <SkillIcon name={item} />
                       <span>{item}</span>

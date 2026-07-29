@@ -38,7 +38,16 @@
     padding: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
-    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Uniform light ⇄ dark mode transition — tight, in-sync, core color props only */
+  *,
+  *::before,
+  *::after {
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
   }
 
   /* Accessibility: Focus styles */

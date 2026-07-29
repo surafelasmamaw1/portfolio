@@ -52,12 +52,12 @@ const techMap: Record<string, TechIconData> = {
 
   // Frameworks & Libraries
   React:          { path: siReact.path,      hex: siReact.hex,      label: "React" },
-  "Next.js":      { path: siNextdotjs.path,  hex: "000000",         label: "Next.js" },
+  "Next.js":      { path: siNextdotjs.path,  hex: "FFFFFF",         label: "Next.js" },
   "Node.js":      { path: siNodedotjs.path,  hex: siNodedotjs.hex,  label: "Node.js" },
   Vue:            { path: siVuedotjs.path,   hex: siVuedotjs.hex,   label: "Vue" },
   Angular:        { path: siAngular.path,    hex: siAngular.hex,    label: "Angular" },
-  Express:        { path: siExpress.path,    hex: "000000",         label: "Express" },
-  "Express.js":   { path: siExpress.path,    hex: "000000",         label: "Express.js" },
+  Express:        { path: siExpress.path,    hex: "B0B7C3",         label: "Express" },
+  "Express.js":   { path: siExpress.path,    hex: "B0B7C3",         label: "Express.js" },
   Flutter:        { path: siFlutter.path,    hex: siFlutter.hex,    label: "Flutter" },
 
   // Languages
@@ -73,7 +73,7 @@ const techMap: Record<string, TechIconData> = {
 
   // Databases & ORMs
   MongoDB:    { path: siMongodb.path,    hex: siMongodb.hex,    label: "MongoDB" },
-  Prisma:     { path: siPrisma.path,     hex: "2D3748",         label: "Prisma" },
+  Prisma:     { path: siPrisma.path,     hex: "4C78F9",         label: "Prisma" },
   PostgreSQL: { path: siPostgresql.path, hex: siPostgresql.hex, label: "PostgreSQL" },
   MySQL:      { path: siMysql.path,      hex: siMysql.hex,      label: "MySQL" },
   Redis:      { path: siRedis.path,      hex: siRedis.hex,      label: "Redis" },
@@ -83,18 +83,18 @@ const techMap: Record<string, TechIconData> = {
   Stripe:     { path: siStripe.path,     hex: siStripe.hex,     label: "Stripe" },
 
   // Real-time
-  "Socket.io": { path: siSocketdotio.path, hex: "010101", label: "Socket.io" },
+  "Socket.io": { path: siSocketdotio.path, hex: "FFFFFF", label: "Socket.io" },
 
   // Tools
   Git:    { path: siGit.path,    hex: siGit.hex,    label: "Git" },
   Docker: { path: siDocker.path, hex: siDocker.hex, label: "Docker" },
   Figma:  { path: siFigma.path,  hex: siFigma.hex,  label: "Figma" },
-  Linux:  { path: siLinux.path,  hex: "000000",     label: "Linux" },
+  Linux:  { path: siLinux.path,  hex: "FCC624",     label: "Linux" },
 
   // Platforms
-  GitHub: { path: siGithub.path, hex: "181717",     label: "GitHub" },
+  GitHub: { path: siGithub.path, hex: "E6EDF3",     label: "GitHub" },
   GitLab: { path: siGitlab.path, hex: siGitlab.hex, label: "GitLab" },
-  Vercel: { path: siVercel.path, hex: "000000",     label: "Vercel" },
+  Vercel: { path: siVercel.path, hex: "FFFFFF",     label: "Vercel" },
 
   // Focus Areas (Skills section)
   "Full Stack Development": { path: siWebpack.path,    hex: siWebpack.hex,    label: "Full Stack Development" },
