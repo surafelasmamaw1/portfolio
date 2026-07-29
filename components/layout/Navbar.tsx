@@ -133,13 +133,13 @@ export default function Navbar() {
           {/* Logo */}
           <motion.a
             href="#home"
-            whileHover={{ scale: 1.15, rotate: 5 }}
+            whileHover={{ scale: 1.12 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
-            className="flex-shrink-0 font-serif text-3xl font-bold tracking-tight text-foreground transition-transform duration-200 hover:scale-105"
+            className="flex-shrink-0 flex items-center justify-center w-11 h-11 rounded-full border border-border bg-background dark:bg-[#1E2540] shadow-sm transition-colors duration-200"
             aria-label="Go to home"
           >
-            SA
+            <span className="font-serif text-2xl font-bold tracking-tight text-accent">SA</span>
           </motion.a>
 
           {/* Desktop Navigation */}
