@@ -143,7 +143,7 @@ export default function Navbar() {
           </motion.a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               const Icon = item.icon;
@@ -154,13 +154,13 @@ export default function Navbar() {
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
-                  className={`relative flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap ${
+                  className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "text-background bg-foreground"
                       : "text-muted hover:text-foreground hover:bg-border/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/20"
                   }`}
                 >
-                  <Icon className="w-3 h-3 flex-shrink-0" />
+                  <Icon className="w-4 h-4 flex-shrink-0" />
                   {item.name}
                 </motion.a>
               );
