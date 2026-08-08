@@ -24,7 +24,7 @@ export default function Hero() {
               Surafel Asmamaw
             </h1>
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-xl font-semibold text-white">Design. Develop. Deliver.</span>
+              <span className="text-xl font-semibold text-foreground/60">Design. Develop. Deliver.</span>
             </div>
             <div className="text-body text-muted mb-10 max-w-2xl leading-relaxed space-y-4 text-left">
               <p>

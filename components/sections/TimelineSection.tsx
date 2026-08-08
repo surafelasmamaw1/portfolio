@@ -273,7 +273,7 @@ export default function TimelineSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-start md:items-center justify-center pt-16 md:pt-0 p-4 bg-black/70 backdrop-blur-sm"
             onClick={() => setPdfModal(null)}
           >
             <motion.div
@@ -281,22 +281,24 @@ export default function TimelineSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="relative w-full max-w-3xl bg-background rounded-2xl border border-border shadow-2xl flex flex-col overflow-hidden"
+              className="relative w-full max-w-4xl rounded-2xl border border-border shadow-2xl overflow-hidden bg-transparent"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setPdfModal(null)}
                 aria-label="Close"
-                className="absolute top-3 right-3 z-10 p-1.5 rounded-full bg-black/50 hover:bg-black/70 transition-colors"
+                className="absolute top-3 right-3 z-20 p-1.5 rounded-full bg-black/50 hover:bg-black/70 transition-colors"
               >
                 <X className="w-4 h-4 text-white" />
               </button>
-              <iframe
-                src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0`}
-                className="w-full"
-                style={{ height: "calc(100vw * 0.5)", maxHeight: "75vh", minHeight: "400px" }}
-                title={pdfModal.title}
-              />
+              <div className="w-full overflow-hidden bg-white rounded-2xl">
+                <iframe
+                  src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                  className="w-full block bg-white"
+                  style={{ aspectRatio: "4 / 3" }}
+                  title={pdfModal.title}
+                />
+              </div>
             </motion.div>
           </motion.div>
         )}
