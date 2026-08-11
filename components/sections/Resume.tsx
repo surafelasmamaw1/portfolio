@@ -76,7 +76,7 @@ export default function Resume() {
                   <motion.div
                     whileHover={{ scale: 1.015, y: -4 }}
                     transition={{ duration: 0.2 }}
-                    className="flex-1 p-7 rounded-2xl border border-border bg-background shadow-sm transition-all duration-300 hover:shadow-[0_0_28px_rgba(59,130,246,0.35)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
+                    className="flex-1 p-7 rounded-2xl border border-border bg-background shadow-sm transition-all duration-300 hover:shadow-[0_0_22px_rgba(59,130,246,0.2)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
                   >
                     {/* Top row: title + date */}
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-2">

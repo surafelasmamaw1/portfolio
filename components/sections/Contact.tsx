@@ -110,7 +110,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#181717] hover:shadow-[0_0_16px_rgba(24,23,23,0.4)] dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.2)]"
+                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#181717] hover:shadow-[0_0_12px_rgba(24,23,23,0.25)] dark:hover:shadow-[0_0_12px_rgba(255,255,255,0.12)]"
               >
                 <Github className="w-5 h-5 text-muted group-hover:text-[#181717] dark:group-hover:text-white transition-colors" />
               </a>
@@ -121,7 +121,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#0A66C2] hover:shadow-[0_0_16px_rgba(10,102,194,0.5)]"
+                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#0A66C2] hover:shadow-[0_0_12px_rgba(10,102,194,0.3)]"
               >
                 <Linkedin className="w-5 h-5 text-muted group-hover:text-[#0A66C2] transition-colors" />
               </a>
@@ -132,7 +132,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
-                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#1DA1F2] hover:shadow-[0_0_16px_rgba(29,161,242,0.5)]"
+                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#1DA1F2] hover:shadow-[0_0_12px_rgba(29,161,242,0.3)]"
               >
                 <svg
                   role="img"
@@ -152,7 +152,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#E1306C] hover:shadow-[0_0_16px_rgba(225,48,108,0.5)]"
+                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#E1306C] hover:shadow-[0_0_12px_rgba(225,48,108,0.3)]"
               >
                 <svg
                   role="img"
@@ -188,7 +188,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#25D366] hover:shadow-[0_0_16px_rgba(37,211,102,0.5)]"
+                className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#25D366] hover:shadow-[0_0_12px_rgba(37,211,102,0.3)]"
               >
                 <svg
                   role="img"

@@ -20,7 +20,7 @@ const services = [
       "Building modern, responsive, and performant web applications using React, Next.js, and TypeScript.",
     gradient: "from-blue-500/20 to-cyan-500/10",
     iconColor: "text-blue-400",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] dark:hover:border-blue-500/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(59,130,246,0.3)] dark:hover:border-blue-500/40",
   },
   {
     icon: Figma,
@@ -29,7 +29,7 @@ const services = [
       "Creating beautiful, intuitive user interfaces with focus on accessibility and user experience.",
     gradient: "from-purple-500/20 to-pink-500/10",
     iconColor: "text-purple-400",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] dark:hover:border-purple-500/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(168,85,247,0.3)] dark:hover:border-purple-500/40",
   },
   {
     icon: Database,
@@ -38,7 +38,7 @@ const services = [
       "Developing scalable APIs and server-side applications with Node.js, Prisma, and databases.",
     gradient: "from-green-500/20 to-emerald-500/10",
     iconColor: "text-green-400",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(34,197,94,0.5)] dark:hover:border-green-500/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(34,197,94,0.3)] dark:hover:border-green-500/40",
   },
   {
     icon: MonitorSmartphone,
@@ -47,7 +47,7 @@ const services = [
       "Ensuring applications work flawlessly across all devices, from mobile to desktop.",
     gradient: "from-orange-500/20 to-amber-500/10",
     iconColor: "text-orange-400",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(249,115,22,0.5)] dark:hover:border-orange-500/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(249,115,22,0.3)] dark:hover:border-orange-500/40",
   },
   {
     icon: Gauge,
@@ -56,7 +56,7 @@ const services = [
       "Improving application speed and efficiency for better user experience and SEO scores.",
     gradient: "from-red-500/20 to-rose-500/10",
     iconColor: "text-red-400",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(239,68,68,0.5)] dark:hover:border-red-500/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(239,68,68,0.3)] dark:hover:border-red-500/40",
   },
   {
     icon: Layers,
@@ -65,7 +65,7 @@ const services = [
       "End-to-end development services from database design to deployment and maintenance.",
     gradient: "from-accent/20 to-yellow-500/10",
     iconColor: "text-accent",
-    borderGlow: "hover:shadow-[0_0_30px_rgba(166,110,63,0.5)] dark:hover:border-accent/40",
+    borderGlow: "hover:shadow-[0_0_24px_rgba(166,110,63,0.3)] dark:hover:border-accent/40",
   },
 ];
 

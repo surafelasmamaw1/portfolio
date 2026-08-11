@@ -29,7 +29,7 @@ export default function ProjectCard({
       whileHover={{ scale: 1.04, y: -8 }}
       className="group"
     >
-      <div className="overflow-hidden rounded-card border border-border dark:border-border bg-background dark:bg-[#1A1D2E] shadow-sm transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30">
+      <div className="overflow-hidden rounded-card border border-border dark:border-border bg-background dark:bg-[#1A1D2E] shadow-sm transition-all duration-300 hover:shadow-[0_0_24px_rgba(59,130,246,0.25)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30">
         {/* Image Placeholder */}
         <div className="relative h-56 bg-border dark:bg-[#252838] overflow-hidden">
           <div className="w-full h-full flex items-center justify-center">

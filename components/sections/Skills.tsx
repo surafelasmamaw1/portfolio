@@ -210,7 +210,7 @@ export default function Skills() {
                   scale: 1.05,
                   y: -8,
                 }}
-                className="p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:brightness-105 hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
+                className="p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_24px_rgba(59,130,246,0.35)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30"
               >
                 <h3 className="text-subheading font-semibold text-foreground mb-5">
                   {category}

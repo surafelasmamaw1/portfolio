@@ -200,7 +200,7 @@ export default function TimelineSection() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35, delay: idx * 0.08 }}
                     whileHover={{ scale: 1.04, y: -8 }}
-                    className="relative p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 overflow-hidden w-full"
+                    className="relative p-6 rounded-2xl border border-border bg-background transition-all duration-300 hover:shadow-[0_0_24px_rgba(59,130,246,0.25)] dark:hover:bg-blue-500/10 dark:hover:border-blue-500/30 overflow-hidden w-full"
                   >
                     {/* Icon badge */}
                     <div

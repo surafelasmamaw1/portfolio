@@ -48,8 +48,8 @@ function ThemeToggle() {
       transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 10 }}
       className={`relative flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 ${
         isDark
-          ? "border-border bg-border/30 text-accent hover:bg-blue-500/20 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]"
-          : "border-border bg-transparent text-muted hover:text-foreground hover:bg-border/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+          ? "border-border bg-border/30 text-accent hover:bg-blue-500/20 hover:border-blue-500/50 hover:shadow-[0_0_16px_rgba(59,130,246,0.25)]"
+          : "border-border bg-transparent text-muted hover:text-foreground hover:bg-border/40 hover:shadow-[0_0_16px_rgba(59,130,246,0.25)]"
       }`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -157,7 +157,7 @@ export default function Navbar() {
                   className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "text-background bg-foreground"
-                      : "text-muted hover:text-foreground hover:bg-border/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/20"
+                      : "text-muted hover:text-foreground hover:bg-border/40 hover:shadow-[0_0_16px_rgba(59,130,246,0.25)] dark:hover:bg-blue-500/20"
                   }`}
                 >
                   <Icon className="w-4 h-4 flex-shrink-0" />
@@ -213,7 +213,7 @@ export default function Navbar() {
                       className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-all ${
                       isActive
                         ? "text-background bg-foreground"
-                        : "text-foreground hover:bg-border/40 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] dark:hover:bg-blue-500/20"
+                        : "text-foreground hover:bg-border/40 hover:shadow-[0_0_16px_rgba(59,130,246,0.25)] dark:hover:bg-blue-500/20"
                     }`}
                     >
                       <Icon className="w-5 h-5" />
