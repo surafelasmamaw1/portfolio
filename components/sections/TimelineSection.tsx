@@ -293,7 +293,7 @@ export default function TimelineSection() {
               </button>
               <div className="w-full overflow-hidden bg-white rounded-2xl">
                 <iframe
-                  src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                  src={`${pdfModal.url}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
                   className="w-full block bg-white"
                   style={{ aspectRatio: "4 / 3" }}
                   title={pdfModal.title}
