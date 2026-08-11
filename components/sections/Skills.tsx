@@ -47,7 +47,7 @@ const iconMap: Record<string, { path: string; color: string }> = {
   Dart: { path: siDart.path, color: "#0175C2" },
   "C++": { path: siCplusplus.path, color: "#00599C" },
   React: { path: siReact.path, color: "#61DAFB" },
-  "Next.js": { path: siNextdotjs.path, color: "#FFFFFF" },
+  "Next.js": { path: siNextdotjs.path, color: "#2563EB" },
   "Node.js": { path: siNodedotjs.path, color: "#339933" },
   "Vue.js": { path: siVuedotjs.path, color: "#4FC08D" },
   Flutter: { path: siFlutter.path, color: "#02569B" },
@@ -120,6 +120,18 @@ const skills: Record<string, string[]> = {
 
 function SkillIcon({ name }: { name: string }) {
   const icon = iconMap[name];
+
+  if (name === "Next.js")
+    return (
+      <svg
+        role="img"
+        viewBox="0 0 24 24"
+        className={`${ICON_SIZE} flex-shrink-0 text-foreground`}
+        aria-hidden="true"
+      >
+        <path d={siNextdotjs.path} fill="currentColor" />
+      </svg>
+    );
 
   if (icon) {
     return (

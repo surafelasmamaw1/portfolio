@@ -52,7 +52,7 @@ const techMap: Record<string, TechIconData> = {
 
   // Frameworks & Libraries
   React:          { path: siReact.path,      hex: siReact.hex,      label: "React" },
-  "Next.js":      { path: siNextdotjs.path,  hex: "FFFFFF",         label: "Next.js" },
+  "Next.js":      { path: siNextdotjs.path,  hex: "000000",         label: "Next.js" },
   "Node.js":      { path: siNodedotjs.path,  hex: siNodedotjs.hex,  label: "Node.js" },
   Vue:            { path: siVuedotjs.path,   hex: siVuedotjs.hex,   label: "Vue" },
   Angular:        { path: siAngular.path,    hex: siAngular.hex,    label: "Angular" },
