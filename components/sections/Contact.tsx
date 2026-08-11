@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Github, Linkedin, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { z } from "zod";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
@@ -126,15 +126,24 @@ export default function Contact() {
                 <Linkedin className="w-5 h-5 text-muted group-hover:text-[#0A66C2] transition-colors" />
               </a>
 
-              {/* Twitter / X */}
+              {/* X (Twitter) */}
               <a
                 href="https://twitter.com/surafel8902"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter"
+                aria-label="X (Twitter)"
                 className="group p-3 rounded-full border border-border bg-background transition-all duration-300 hover:scale-110 hover:border-[#1DA1F2] hover:shadow-[0_0_16px_rgba(29,161,242,0.5)]"
               >
-                <Twitter className="w-5 h-5 text-muted group-hover:text-[#1DA1F2] transition-colors" />
+                <svg
+                  role="img"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-5 h-5 text-muted group-hover:text-[#000000] dark:group-hover:text-white transition-colors"
+                  style={{ fill: "currentColor" }}
+                  aria-hidden="true"
+                >
+                  <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                </svg>
               </a>
 
               {/* Instagram */}

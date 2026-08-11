@@ -30,7 +30,7 @@ export default function BackToTop() {
           transition={{ duration: 0.3, ease: "easeOut" }}
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary/90 active:bg-primary/80 transition-colors"
+          className="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-background shadow-lg hover:bg-primary/90 active:bg-primary/80 transition-colors"
         >
           <ArrowUp className="w-6 h-6" />
         </motion.button>

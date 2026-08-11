@@ -6,8 +6,9 @@ import Button from "../ui/Button";
 import Tag from "../ui/Tag";
 
 const skills = [
-  "React", "HTML", "CSS", "Tailwind CSS", "JavaScript", 
-  "Node.js", "Express.js", "PHP", "MySQL", "Flutter"
+  "TypeScript", "JavaScript", "Python", "React", "Next.js",
+  "Node.js", "Express.js", "Vue.js", "Flutter", "Tailwind CSS",
+  "PostgreSQL", "Docker",
 ];
 
 export default function Hero() {

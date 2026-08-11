@@ -1,28 +1,28 @@
 # Personal Portfolio
 
-A modern, production-ready personal portfolio website built with Next.js, Tailwind CSS, Framer Motion, and Prisma.
+A modern, production-ready personal portfolio website for Surafel Asmamaw built with Next.js, Tailwind CSS, and Framer Motion.
 
 ## Tech Stack
 
 ### Frontend
-- **Next.js 15** - React framework
+- **Next.js 16** - React framework
 - **React 19** - UI library
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first styling
 - **Framer Motion** - Animations
 - **Lucide React** - Icons
+- **Simple Icons** - Brand/skill icons
 - **React Hook Form** - Form handling
 - **Zod** - Validation
+- **Next Themes** - Light/dark mode
 
-### Backend
-- **Next.js API Routes** - Serverless API
-- **Prisma ORM** - Database ORM
-- **SQLite** - Database
+### Contact
+- **Web3Forms** - Contact form submission (no backend required)
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20+
 - npm or yarn or pnpm
 
 ### Installation
@@ -32,24 +32,14 @@ A modern, production-ready personal portfolio website built with Next.js, Tailwi
 npm install
 ```
 
-2. Set up environment variables:
-Create a `.env` file in the root directory:
-```env
-DATABASE_URL="file:./dev.db"
-```
-
-3. Set up Prisma:
-```bash
-npx prisma generate
-npx prisma db push
-```
-
-4. Run the development server:
+2. Run the development server:
 ```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+
+No environment variables are required.
 
 ## Project Structure
 
@@ -62,19 +52,26 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 │   ├── projects/
 │   │   └── page.tsx            # Projects page
 │   ├── globals.css             # Global styles
+│   ├── icon.svg                # Favicon
 │   ├── layout.tsx              # Root layout
+│   ├── not-found.tsx           # 404 page
 │   └── page.tsx                # Home page
 ├── components/
 │   ├── layout/
 │   │   ├── Navbar.tsx          # Navigation bar
-│   │   └── BackToTop.tsx       # Back to top button
+│   │   ├── BackToTop.tsx       # Back to top button
+│   │   └── ThemeProvider.tsx   # Light/dark theme provider
 │   ├── projects/
 │   │   └── ProjectCard.tsx     # Project card component
 │   ├── sections/
 │   │   ├── Hero.tsx            # Hero section
 │   │   ├── About.tsx           # About section
+│   │   ├── TimelineSection.tsx # Education, certifications, languages
+│   │   ├── Skills.tsx          # Skills section
+│   │   ├── Resume.tsx          # Work experience timeline
+│   │   ├── Services.tsx        # Services section
 │   │   ├── Projects.tsx        # Projects section
-│   │   ├── Contact.tsx         # Contact section
+│   │   ├── Contact.tsx         # Contact section + form
 │   │   └── Footer.tsx          # Footer
 │   └── ui/
 │       ├── Button.tsx          # Reusable button
@@ -82,11 +79,12 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 │       ├── SectionHeading.tsx  # Section heading
 │       └── Tag.tsx             # Tag component
 ├── lib/
-│   ├── prisma.ts               # Prisma client
+│   ├── techIcons.ts            # Tech icon helpers
 │   └── zodSchemas.ts           # Zod validation schemas
-├── prisma/
-│   └── schema.prisma           # Prisma schema
-├── public/                     # Static assets
+├── public/
+│   ├── certificates/           # Certificate PDFs
+│   ├── cv-surafel-asmamaw.pdf  # Resume download
+│   └── profile-photo.png       # Profile photo
 ├── package.json
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -95,14 +93,15 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
 ## Features
 
-- 🎨 Custom design with calm color palette
-- 📱 Fully responsive
-- ✨ Smooth animations with Framer Motion
-- 📧 Contact form with validation and database storage
-- 📄 Resume download button
-- 📱 Mobile-friendly navigation
-- 📈 SEO optimized
-- ⚡ Performance focused
+- Custom design with calm color palette
+- Light and dark mode
+- Fully responsive
+- Smooth animations with Framer Motion
+- Contact form via Web3Forms with validation
+- In-browser certificate PDF viewer
+- Resume (CV) download button
+- Mobile-friendly navigation
+- SEO optimized (metadata, sitemap, robots.txt)
 
 ## Customization
 
@@ -114,6 +113,13 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 ### Add Projects
 Add your projects in `components/sections/Projects.tsx`
 
+### Add Certificates
+1. Place the PDF in `public/certificates/`
+2. Add a matching entry in `components/sections/TimelineSection.tsx`
+
+### Update CV
+Replace `public/cv-surafel-asmamaw.pdf` with the latest version of your CV.
+
 ### Update Styles
 Modify `tailwind.config.ts` to customize design tokens
 
@@ -124,10 +130,7 @@ The easiest way to deploy is using [Vercel](https://vercel.com/):
 
 1. Push your code to GitHub
 2. Import your repository in Vercel
-3. Set environment variables (DATABASE_URL)
-4. Deploy!
-
-Don't forget to run Prisma migrations in your deployment pipeline.
+3. Deploy!
 
 ## Scripts
 

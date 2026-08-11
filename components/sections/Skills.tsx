@@ -83,6 +83,7 @@ const skills: Record<string, string[]> = {
     "Vue.js",
     "Flutter",
     "Express.js",
+    "Tailwind CSS",
   ],
 
   "Cloud & DevOps": [
@@ -106,7 +107,6 @@ const skills: Record<string, string[]> = {
     "PostgreSQL",
     "MySQL",
     "Prisma",
-    "Tailwind CSS",
     "Figma",
   ],
 
