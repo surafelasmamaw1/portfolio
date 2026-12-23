@@ -4,28 +4,57 @@ import ProjectCard from "../projects/ProjectCard";
 
 const projects = [
   {
-    title: "E-Commerce Platform",
+    title: "Embodied Policy Lab (extending Hugging Face LeRobot)",
+    period: "Apr 2026 – Present",
+    icon: "robotics" as const,
     description:
-      "A full-stack e-commerce solution with cart functionality, payment integration, and admin dashboard.",
-    tech: ["Next.js", "Prisma", "Stripe", "Tailwind"],
-    github: "#",
-    demo: "#",
+      "ACT experiment pipeline on PushT comparing action chunk sizes 10 and 50, with configs, an automated runner, and a Colab notebook.",
+    highlights: [
+      "Developed rollout evaluation, trajectory metrics, and kinematics modules.",
+      "Strengthened robot control utilities with loop timing and device fault handling.",
+      "Currently training both configurations and analysing success rate against motion smoothness.",
+    ],
+    tech: ["Python", "LeRobot", "ACT", "PushT", "Colab"],
+    github: "https://github.com/surafelasmamaw1/Embodied-Policy-Lab",
   },
   {
-    title: "Task Management App",
+    title: "LLM Fine-Tuning & Alignment Engine (extending Axolotl)",
+    period: "Jan 2026 – Present",
+    icon: "llm" as const,
     description:
-      "Collaborative task manager with real-time updates, team features, and customizable workflows.",
-    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
-    github: "#",
-    demo: "#",
+      "Hardened an Axolotl-based LLM training codebase with validation across CLI arguments, label dropout, reward workers, and checkpoint resume.",
+    highlights: [
+      "Built model parameter and training-run diagnostics, backed by 14 new unit tests.",
+      "Next: LoRA fine-tuning of a small language model on Amharic instruction data.",
+    ],
+    tech: ["Python", "Axolotl", "LoRA", "LLM", "Unit Testing"],
+    github: "https://github.com/surafelasmamaw1/FineTuning-and-Alignment-Engine",
   },
   {
-    title: "Weather Dashboard",
+    title: "RLPostTrain (extending Hugging Face TRL)",
+    period: "Dec 2025 – Present",
+    icon: "rl" as const,
     description:
-      "Beautiful weather application with location-based forecasts, interactive charts, and alerts.",
-    tech: ["React", "D3.js", "Weather API", "Tailwind"],
-    github: "#",
-    demo: "#",
+      "Designed an arithmetic accuracy reward and repetition metric, and built a GRPO pipeline for comparing reward designs.",
+    highlights: [
+      "Reinforced existing reward functions with input checks and pytest tests.",
+      "Currently running the comparison and analysing reward hacking.",
+    ],
+    tech: ["Python", "Hugging Face TRL", "GRPO", "RL", "pytest"],
+    github: "https://github.com/surafelasmamaw1/RLPostTrainescription",
+  },
+  {
+    title: "DFCIC – Digital Forensics & Extraction Tool",
+    icon: "forensics" as const,
+    description:
+      "Digital forensics platform for rapid mobile acquisition, automated artifact analysis, and cryptographically sealed evidence management.",
+    highlights: [
+      "Built a NestJS, BullMQ, and Socket.IO backend with RBAC, PostgreSQL evidence vault, and live NDJSON telemetry streaming.",
+      "Developed a Python forensic engine for ADB/iOS bridging, SQLite & content-provider parsing, and SHA-256 chain-of-custody manifests.",
+      "Created a React 19 + TypeScript command center with geo-location mapping, social link analysis, and live extraction monitoring.",
+    ],
+    tech: ["React 19", "NestJS", "Python", "PostgreSQL", "Redis", "Docker"],
+    github: "https://github.com/surafelasmamaw1/mobile-extraction",
   },
 ];
 
